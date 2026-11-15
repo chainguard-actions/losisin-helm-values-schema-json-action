@@ -15,6 +15,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v3.0.1 | [`v3.0.1`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/tree/v3.0.1) | [`cfefdf4`](https://github.com/losisin/helm-values-schema-json-action/commit/cfefdf4241da6dbe17f3378e3cd0e863d4a4c3c8) | [`HARDENING.md`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/blob/v3.0.1/HARDENING.md) |
 | v3.1.0 | [`v3.1.0`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/tree/v3.1.0) | [`9f55598`](https://github.com/losisin/helm-values-schema-json-action/commit/9f555986124362af978a9861cf0f81e1956300ad) | [`HARDENING.md`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/blob/v3.1.0/HARDENING.md) |
 | v3.2.0 | [`v3.2.0`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/tree/v3.2.0) | [`9ed68d9`](https://github.com/losisin/helm-values-schema-json-action/commit/9ed68d9d464a5e6f7f5fc1f3dc071828cf7d13a2) | [`HARDENING.md`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/blob/v3.2.0/HARDENING.md) |
+| v3.2.1 | [`v3.2.1`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/tree/v3.2.1) | [`3bbbe59`](https://github.com/losisin/helm-values-schema-json-action/commit/3bbbe5960e765b4e45205e6b3af45daeaec7d7f5) | [`HARDENING.md`](https://github.com/chainguard-actions/losisin-helm-values-schema-json-action/blob/v3.2.1/HARDENING.md) |
 
 ## Privacy
 

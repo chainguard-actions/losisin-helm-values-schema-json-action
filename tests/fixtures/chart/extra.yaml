@@ -1,0 +1,7 @@
+ingress:
+  enabled: false
+  hosts:
+    - chart.local
+resources:
+  limits:
+    cpu: 100m

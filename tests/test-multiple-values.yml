@@ -1,0 +1,31 @@
+name: Test merging multiple values files
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          working-directory: tests/fixtures/chart
+          values: values.yaml,extra.yaml
+          output: merged.schema.json
+      - name: Assert merged schema contains keys from both files
+        run: |
+          F=tests/fixtures/chart/merged.schema.json
+          if [ ! -f "$F" ]; then
+            echo "FAIL: $F not generated"
+            exit 1
+          fi
+          cat "$F"
+          python3 - "$F" <<'EOF'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          props = d.get("properties", {})
+          for k in ("replicaCount", "image", "service", "ingress", "resources"):
+              assert k in props, "missing property %s" % k
+          assert props["ingress"]["properties"]["hosts"].get("type") == "array", props["ingress"]
+          print("PASS")
+          EOF

@@ -1,0 +1,49 @@
+name: Test custom draft, indent, output and schema root
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          working-directory: tests/fixtures/chart
+          values: values.yaml
+          draft: '7'
+          indent: '2'
+          output: custom.schema.json
+          id: https://example.com/custom.schema.json
+          title: My Chart Schema
+          description: Schema for my chart
+      - name: Assert custom schema
+        run: |
+          F=tests/fixtures/chart/custom.schema.json
+          if [ ! -f "$F" ]; then
+            echo "FAIL: $F not generated"
+            exit 1
+          fi
+          cat "$F"
+          python3 - "$F" <<'EOF'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          assert "draft-07" in d.get("$schema", ""), "expected draft-07, got %r" % d.get("$schema")
+          assert d.get("$id") == "https://example.com/custom.schema.json", d.get("$id")
+          assert d.get("title") == "My Chart Schema", d.get("title")
+          assert d.get("description") == "Schema for my chart", d.get("description")
+          assert "replicaCount" in d.get("properties", {})
+          print("PASS")
+          EOF
+          if ! grep -qE '^  "' "$F" || grep -qE '^    "\$schema' "$F"; then
+            echo "FAIL: expected 2-space indentation"
+            exit 1
+          fi
+          echo "PASS: indent 2"
+      - name: Assert default output not created
+        run: |
+          if [ -f tests/fixtures/chart/values.schema.json ]; then
+            echo "FAIL: default output should not exist"
+            exit 1
+          fi
+          echo "PASS"

@@ -1,0 +1,47 @@
+name: Test bundle and k8s schema options
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Remove any stale output
+        run: rm -f tests/fixtures/chart/bundle.schema.json
+      - id: action
+        uses: .
+        with:
+          working-directory: tests/fixtures/chart
+          output: bundle.schema.json
+          bundle: 'true'
+          bundle-root: .
+          bundle-without-id: 'true'
+          k8s-schema-version: v1.30.0
+          k8s-schema-url: 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/{{ .K8sSchemaVersion }}/'
+      - name: Assert plugin-path output set
+        env:
+          ACTUAL: ${{ steps.action.outputs.plugin-path }}
+        run: |
+          echo "plugin-path: $ACTUAL"
+          if [ -z "$ACTUAL" ] || [ ! -f "$ACTUAL" ]; then
+            echo "FAIL: plugin-path is empty or not a file"
+            exit 1
+          fi
+          echo "PASS"
+      - name: Assert bundled schema generated and valid
+        run: |
+          F=tests/fixtures/chart/bundle.schema.json
+          if [ ! -f "$F" ]; then
+            echo "FAIL: $F not generated"
+            exit 1
+          fi
+          cat "$F"
+          python3 - "$F" <<'EOF'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          props = d.get("properties", {})
+          for k in ("replicaCount", "image", "service", "enabled"):
+              assert k in props, "missing property %s" % k
+          assert props["replicaCount"].get("type") == "integer", props["replicaCount"]
+          print("PASS")
+          EOF

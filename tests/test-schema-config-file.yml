@@ -1,0 +1,35 @@
+name: Test settings read from .schema.yaml
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - id: action
+        uses: .
+        with:
+          working-directory: tests/fixtures/config-chart
+      - name: Assert schema generated per .schema.yaml
+        run: |
+          F=tests/fixtures/config-chart/from-config.schema.json
+          if [ ! -f "$F" ]; then
+            echo "FAIL: $F not generated (config output not honored)"
+            ls -la tests/fixtures/config-chart
+            exit 1
+          fi
+          cat "$F"
+          python3 - "$F" <<'EOF'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          assert "draft-07" in d.get("$schema", ""), d.get("$schema")
+          assert d.get("title") == "Config Title", d.get("title")
+          props = d.get("properties", {})
+          assert "name" in props and "port" in props, props
+          print("PASS")
+          EOF
+          if [ -f tests/fixtures/config-chart/values.schema.json ]; then
+            echo "FAIL: default output should not exist"
+            exit 1
+          fi
+          echo "PASS"

@@ -1,5 +1,0 @@
-# -- Number of replicas to run
-replicaCount: 1
-image:
-  # -- Container image repository
-  repository: nginx

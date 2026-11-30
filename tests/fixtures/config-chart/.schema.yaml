@@ -1,7 +1,0 @@
-values:
-  - values.yaml
-draft: 7
-indent: 2
-output: from-config.schema.json
-schemaRoot:
-  title: Config Title

@@ -4,8 +4,13 @@
   "version": "v3.2.0",
   "commit_sha": "9ed68d9d464a5e6f7f5fc1f3dc071828cf7d13a2",
   "url": "https://github.com/losisin/helm-values-schema-json-action",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2"
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/losisin/helm-values-schema-json-action/v3.2.0/sha256-8766be496ca3d84ae9176c787f58705d7649af2a6095cd61b5c9cb9e45e3551a.tar.gz",
+    "sha256": "8766be496ca3d84ae9176c787f58705d7649af2a6095cd61b5c9cb9e45e3551a",
+    "size_bytes": 968324
+  }
 }
